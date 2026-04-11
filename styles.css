@@ -194,6 +194,50 @@ body {
     gap: 20px;
     justify-content: center;
     flex-wrap: wrap;
+    align-items: center;
+}
+
+.round-call-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 1.1rem;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+    transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.round-call-btn:hover {
+    transform: translateY(-3px);
+    background-color: #d2b648;
+}
+
+.floating-call-btn {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    z-index: 999;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.floating-call-btn:hover {
+    transform: translateY(-4px);
+    background-color: #d2b648;
 }
 
 /* ===== Buttons ===== */
@@ -471,20 +515,24 @@ body {
 .gallery {
     padding: 80px 0;
     background-color: var(--primary-color);
+    overflow: visible;
 }
 
 .gallery-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
+    margin-bottom: 20px;
+    clear: both;
 }
 
 .gallery-item {
     position: relative;
     overflow: hidden;
     border-radius: 10px;
-    aspect-ratio: 1;
+    min-height: 300px;
     cursor: pointer;
+    background-color: #111;
 }
 
 .gallery-item img {
@@ -493,7 +541,8 @@ body {
     object-fit: cover;
     transition: transform 0.3s ease;
     display: block;
-    position: relative;
+    position: absolute;
+    inset: 0;
     z-index: 1;
 }
 
@@ -511,13 +560,15 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    opacity: 0;
+    opacity: 0 !important;
+    pointer-events: none;
     transition: opacity 0.3s ease, background-color 0.3s ease;
     z-index: 2;
 }
 
 .gallery-item:hover .gallery-overlay {
-    opacity: 1;
+    opacity: 1 !important;
+    pointer-events: auto;
     background-color: rgba(212, 175, 55, 0.6);
 }
 
