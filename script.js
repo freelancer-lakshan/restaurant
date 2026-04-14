@@ -262,4 +262,119 @@ menuItemDivs.forEach(item => {
     });
 });
 
+// ===== Review Submission =====
+const reviewForm = document.getElementById('reviewForm');
+const reviewPreviewRating = document.getElementById('reviewPreviewRating');
+const reviewPreviewText = document.getElementById('reviewPreviewText');
+const reviewPreviewUser = document.getElementById('reviewPreviewUser');
+
+function formatRatingStars(rating) {
+    const filledStars = '★'.repeat(rating);
+    const emptyStars = '☆'.repeat(5 - rating);
+    return filledStars + emptyStars;
+}
+
+function updateReviewPreview(review) {
+    reviewPreviewRating.textContent = formatRatingStars(parseInt(review.rating, 10));
+    reviewPreviewText.textContent = review.message || 'Thank you for your thoughtful review.';
+    reviewPreviewUser.innerHTML = `<h3>${review.name}</h3><span>Guest</span>`;
+}
+
+function loadSavedReview() {
+    try {
+        const savedReview = JSON.parse(localStorage.getItem('latestReview'));
+        if (savedReview && savedReview.name && savedReview.message) {
+            updateReviewPreview(savedReview);
+        }
+    } catch (error) {
+        console.warn('Unable to load saved review.', error);
+    }
+}
+
+if (reviewForm) {
+    reviewForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        const reviewData = {
+            name: document.getElementById('reviewName').value.trim(),
+            email: document.getElementById('reviewEmail').value.trim(),
+            rating: document.getElementById('reviewRating').value,
+            message: document.getElementById('reviewMessage').value.trim()
+        };
+
+        if (!reviewData.name || !reviewData.email || !reviewData.rating || !reviewData.message) {
+            showToast('Please complete all review fields before submitting.');
+            return;
+        }
+
+        localStorage.setItem('latestReview', JSON.stringify(reviewData));
+        updateReviewPreview(reviewData);
+        reviewForm.reset();
+        showToast('Thank you for your review!');
+    });
+}
+
+loadSavedReview();
+
+// ===== Reservation Modal =====
+function openReservationModal() {
+    document.getElementById('reservationModal').style.display = 'block';
+    document.body.style.overflow = 'hidden';
+}
+
+function closeReservationModal() {
+    document.getElementById('reservationModal').style.display = 'none';
+    document.body.style.overflow = 'auto';
+}
+
+// Close modal when clicking outside
+window.onclick = function(event) {
+    const modal = document.getElementById('reservationModal');
+    if (event.target == modal) {
+        closeReservationModal();
+    }
+}
+
+// Reservation form submission
+const reservationForm = document.getElementById('reservationForm');
+if (reservationForm) {
+    reservationForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        const formData = new FormData(reservationForm);
+        const reservationData = Object.fromEntries(formData.entries());
+
+        // Construct email content
+        const subject = `Table Reservation Request - ${reservationData.resName}`;
+        const body = `
+New Table Reservation Request:
+
+Name: ${reservationData.resName}
+Email: ${reservationData.resEmail}
+Phone: ${reservationData.resPhone}
+Date: ${reservationData.resDate}
+Time: ${reservationData.resTime}
+Guests: ${reservationData.resGuests}
+Special Requests: ${reservationData.resMessage || 'None'}
+
+Please confirm this reservation at your earliest convenience.
+        `.trim();
+
+        // Create mailto link
+        const mailtoLink = `mailto:reservations@deliciousbites.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+        // Open email client
+        window.location.href = mailtoLink;
+
+        // Show success message
+        showToast('Reservation request sent! Check your email client.');
+
+        // Close modal
+        closeReservationModal();
+
+        // Reset form
+        reservationForm.reset();
+    });
+}
+
 console.log('✓ Restaurant website loaded successfully!');

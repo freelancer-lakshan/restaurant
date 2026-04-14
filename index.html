@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Delicious Bites - Premium Dining Experience</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -37,13 +40,75 @@
             <p class="hero-subtitle">Experience the Taste of Excellence</p>
             <p class="hero-description">Culinary artistry meets modern elegance in every dish we create</p>
             <div class="hero-buttons">
-                <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Order Now</button>
-                <a href="tel:6380114475" class="btn btn-secondary">
+                <button class="btn btn-primary premium-order">Order Now</button>
+                <a href="tel:6380114475" class="btn btn-secondary premium-call">
                     <i class="fas fa-phone"></i> Call Now
                 </a>
+                <button class="btn btn-outline premium-reserve" onclick="openReservationModal()">
+                    <i class="fas fa-calendar-alt"></i> Reserve Table
+                </button>
+            </div>
+            <div class="hero-highlight">
+                <div class="hero-card">
+                    <span class="badge">Chef's Signature</span>
+                    <h3>Modern Indian fine dining with a premium twist</h3>
+                    <p>Reserve your table and enjoy an exclusive culinary journey crafted by our expert chef.</p>
+                </div>
+            </div>
+            <div class="hero-trust">
+                <div class="trust-pill"><i class="fas fa-star"></i> 4.9/5 Guest Reviews</div>
+                <div class="trust-pill"><i class="fas fa-award"></i> Michelin-style Quality</div>
+                <div class="trust-pill"><i class="fas fa-user-tie"></i> Private Dining & Events</div>
             </div>
         </div>
     </section>
+
+    <!-- Reservation Modal -->
+    <div id="reservationModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeReservationModal()">&times;</span>
+            <h2>Reserve Your Table</h2>
+            <form id="reservationForm">
+                <div class="form-group">
+                    <label for="resName">Name</label>
+                    <input type="text" id="resName" name="resName" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="resEmail">Email</label>
+                    <input type="email" id="resEmail" name="resEmail" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="resPhone">Phone</label>
+                    <input type="tel" id="resPhone" name="resPhone" placeholder="Your phone number" required>
+                </div>
+                <div class="form-group">
+                    <label for="resDate">Date</label>
+                    <input type="date" id="resDate" name="resDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="resTime">Time</label>
+                    <input type="time" id="resTime" name="resTime" min="10:00" max="23:00" required>
+                </div>
+                <div class="form-group">
+                    <label for="resGuests">Number of Guests</label>
+                    <select id="resGuests" name="resGuests" required>
+                        <option value="">Select guests</option>
+                        <option value="1">1 Guest</option>
+                        <option value="2">2 Guests</option>
+                        <option value="3">3 Guests</option>
+                        <option value="4">4 Guests</option>
+                        <option value="5">5 Guests</option>
+                        <option value="6+">6+ Guests</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="resMessage">Special Requests</label>
+                    <textarea id="resMessage" name="resMessage" rows="4" placeholder="Any special requests or notes..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit Reservation</button>
+            </form>
+        </div>
+    </div>
 
     <!-- Menu Section -->
     <section id="menu" class="menu">
@@ -68,7 +133,7 @@
                 <!-- Starters -->
                 <div class="menu-item" data-category="starters">
                     <div class="menu-image">
-                        <img src="images/veg-spring-rolls.jpg" alt="Veg Spring Rolls">
+                        <img loading="lazy" decoding="async" width="1200" height="900" src="images/veg-spring-rolls.jpg" alt="Veg Spring Rolls">
                     </div>
                     <div class="menu-info">
                         <h3>Veg Spring Rolls</h3>
@@ -82,7 +147,7 @@
 
                 <div class="menu-item" data-category="starters">
                     <div class="menu-image">
-                        <img src="images/paneer-tikka.jpg" alt="Paneer Tikka">
+                        <img loading="lazy" decoding="async" width="1200" height="900" src="images/paneer-tikka.jpg" alt="Paneer Tikka">
                     </div>
                     <div class="menu-info">
                         <h3>Paneer Tikka</h3>
@@ -96,7 +161,7 @@
 
                 <div class="menu-item" data-category="starters">
                     <div class="menu-image">
-                        <img src="images/chicken-65.jpg" alt="Chicken 65">
+                        <img loading="lazy" decoding="async" width="1200" height="900" src="images/chicken-65.jpg" alt="Chicken 65">
                     </div>
                     <div class="menu-info">
                         <h3>Chicken 65</h3>
@@ -110,7 +175,7 @@
 
                 <div class="menu-item" data-category="starters">
                     <div class="menu-image">
-                        <img src="images/crispy-corn.jpg" alt="Crispy Corn">
+                        <img loading="lazy" decoding="async" width="1200" height="900" src="images/crispy-corn.jpg" alt="Crispy Corn">
                     </div>
                     <div class="menu-info">
                         <h3>Crispy Corn</h3>
@@ -125,7 +190,7 @@
                 <!-- Main Course -->
                 <div class="menu-item" data-category="main-course">
                     <div class="menu-image">
-                        <img src="images/margherita-pizza.jpg" alt="Margherita Pizza">
+                        <img loading="lazy" decoding="async" width="1200" height="900" src="images/margherita-pizza.jpg" alt="Margherita Pizza">
                     </div>
                     <div class="menu-info">
                         <h3>Margherita Pizza</h3>
@@ -139,7 +204,7 @@
 
                 <div class="menu-item" data-category="main-course">
                     <div class="menu-image">
-                        <img src="images/chicken-burger.jpg" alt="Chicken Burger">
+                        <img loading="lazy" decoding="async" width="1200" height="900" src="images/chicken-burger.jpg" alt="Chicken Burger">
                     </div>
                     <div class="menu-info">
                         <h3>Chicken Burger</h3>
@@ -153,7 +218,7 @@
 
                 <div class="menu-item" data-category="main-course">
                     <div class="menu-image">
-                        <img src="images/veg-fried-rice.jpg" alt="Veg Fried Rice">
+                        <img loading="lazy" decoding="async" width="1200" height="900" src="images/veg-fried-rice.jpg" alt="Veg Fried Rice">
                     </div>
                     <div class="menu-info">
                         <h3>Veg Fried Rice</h3>
@@ -167,7 +232,7 @@
 
                 <div class="menu-item" data-category="main-course">
                     <div class="menu-image">
-                        <img src="images/chicken-biryani.jpg" alt="Chicken Biryani">
+                        <img loading="lazy" decoding="async" width="1200" height="900" src="images/chicken-biryani.jpg" alt="Chicken Biryani">
                     </div>
                     <div class="menu-info">
                         <h3>Chicken Biryani</h3>
@@ -181,7 +246,7 @@
                 <!-- Special Dishes -->
                 <div class="menu-item" data-category="special-dishes">
                     <div class="menu-image">
-                        <img src="images/butter-chicken.jpg" alt="Butter Chicken">
+                        <img loading="lazy" decoding="async" width="1200" height="900" src="images/butter-chicken.jpg" alt="Butter Chicken">
                     </div>
                     <div class="menu-info">
                         <h3>Butter Chicken</h3>
@@ -195,7 +260,7 @@
 
                 <div class="menu-item" data-category="special-dishes">
                     <div class="menu-image">
-                        <img src="images/paneer-butter-masala.jpg" alt="Paneer Butter Masala">
+                        <img loading="lazy" decoding="async" width="1200" height="900" src="images/paneer-butter-masala.jpg" alt="Paneer Butter Masala">
                     </div>
                     <div class="menu-info">
                         <h3>Paneer Butter Masala</h3>
@@ -209,7 +274,7 @@
 
                 <div class="menu-item" data-category="special-dishes">
                     <div class="menu-image">
-                        <img src="images/grilled-chicken.jpg" alt="Grilled Chicken">
+                        <img loading="lazy" decoding="async" width="1200" height="900" src="images/grilled-chicken.jpg" alt="Grilled Chicken">
                     </div>
                     <div class="menu-info">
                         <h3>Grilled Chicken</h3>
@@ -223,7 +288,7 @@
 
                 <div class="menu-item" data-category="special-dishes">
                     <div class="menu-image">
-                        <img src="images/tandoori-chicken.jpg" alt="Tandoori Chicken">
+                        <img loading="lazy" decoding="async" width="1200" height="900" src="images/tandoori-chicken.jpg" alt="Tandoori Chicken">
                     </div>
                     <div class="menu-info">
                         <h3>Tandoori Chicken</h3>
@@ -237,7 +302,7 @@
                 <!-- Desserts -->
                 <div class="menu-item" data-category="desserts">
                     <div class="menu-image">
-                        <img src="images/chocolate-lava-cake.jpg" alt="Chocolate Lava Cake">
+                        <img loading="lazy" decoding="async" width="1200" height="900" src="images/chocolate-lava-cake.jpg" alt="Chocolate Lava Cake">
                     </div>
                     <div class="menu-info">
                         <h3>Chocolate Lava Cake</h3>
@@ -251,7 +316,7 @@
 
                 <div class="menu-item" data-category="desserts">
                     <div class="menu-image">
-                        <img src="images/ice-cream-sundae.jpg" alt="Ice Cream Sundae">
+                        <img loading="lazy" decoding="async" width="1200" height="900" src="images/ice-cream-sundae.jpg" alt="Ice Cream Sundae">
                     </div>
                     <div class="menu-info">
                         <h3>Ice Cream Sundae</h3>
@@ -265,7 +330,7 @@
 
                 <div class="menu-item" data-category="desserts">
                     <div class="menu-image">
-                        <img src="images/gulab-jamun.jpg" alt="Gulab Jamun">
+                        <img loading="lazy" decoding="async" width="1200" height="900" src="images/gulab-jamun.jpg" alt="Gulab Jamun">
                     </div>
                     <div class="menu-info">
                         <h3>Gulab Jamun</h3>
@@ -280,7 +345,7 @@
                 <!-- Beverages -->
                 <div class="menu-item" data-category="beverages">
                     <div class="menu-image">
-                        <img src="images/mojito.jpg" alt="Mojito">
+                        <img loading="lazy" decoding="async" width="1200" height="900" src="images/mojito.jpg" alt="Mojito">
                     </div>
                     <div class="menu-info">
                         <h3>Mojito</h3>
@@ -294,7 +359,7 @@
 
                 <div class="menu-item" data-category="beverages">
                     <div class="menu-image">
-                        <img src="images/lassi.jpg" alt="Lassi">
+                        <img loading="lazy" decoding="async" width="1200" height="900" src="images/lassi.jpg" alt="Lassi">
                     </div>
                     <div class="menu-info">
                         <h3>Lassi</h3>
@@ -308,7 +373,7 @@
 
                 <div class="menu-item" data-category="beverages">
                     <div class="menu-image">
-                        <img src="images/filter-coffee.jpg" alt="Filter Coffee">
+                        <img loading="lazy" decoding="async" width="1200" height="900" src="images/filter-coffee.jpg" alt="Filter Coffee">
                     </div>
                     <div class="menu-info">
                         <h3>Filter Coffee</h3>
@@ -321,6 +386,30 @@
                 </div>
 
 
+            </div>
+        </div>
+    </section>
+
+    <!-- Signature Experience Section -->
+    <section id="experience" class="experience">
+        <div class="container">
+            <div class="section-header">
+                <h2>Signature Experiences</h2>
+                <p>Curated dining journeys designed for guests who seek luxury, flavor, and impeccable service.</p>
+            </div>
+            <div class="experience-grid">
+                <div class="experience-card">
+                    <h3>Chef’s Tasting Menu</h3>
+                    <p>A multi-course journey of seasonal ingredients and carefully balanced flavors.</p>
+                </div>
+                <div class="experience-card featured-card">
+                    <h3>Private Dining</h3>
+                    <p>Exclusive private tables for celebrations, corporate dinners, and intimate gatherings.</p>
+                </div>
+                <div class="experience-card">
+                    <h3>Seasonal Pairings</h3>
+                    <p>Expert wine and beverage pairings to elevate each dish and enhance every bite.</p>
+                </div>
             </div>
         </div>
     </section>
@@ -352,7 +441,7 @@
                     </div>
                 </div>
                 <div class="about-image">
-                    <img src="https://images.unsplash.com/photo-1495521821757-a1efb6729352?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=60" alt="Restaurant Interior">
+                    <img loading="lazy" decoding="async" width="1200" height="900" src="https://images.unsplash.com/photo-1495521821757-a1efb6729352?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=60" alt="Restaurant Interior">
                 </div>
             </div>
         </div>
@@ -367,39 +456,88 @@
             </div>
             <div class="gallery-grid">
                 <div class="gallery-item">
-                    <img src="images/grilled-chicken.jpg" alt="Grilled Salmon">
+                    <img loading="lazy" decoding="async" width="1200" height="900" src="images/grilled-chicken.jpg" alt="Grilled Salmon">
                     <div class="gallery-overlay">
                         <h3>Grilled Salmon</h3>
                     </div>
                 </div>
                 <div class="gallery-item">
-                    <img src="images/chicken-burger.jpg" alt="Premium Steak">
+                    <img loading="lazy" decoding="async" width="1200" height="900" src="images/chicken-burger.jpg" alt="Premium Steak">
                     <div class="gallery-overlay">
                         <h3>Premium Steak</h3>
                     </div>
                 </div>
                 <div class="gallery-item">
-                    <img src="images/butter-chicken.jpg" alt="Fine Dining">
+                    <img loading="lazy" decoding="async" width="1200" height="900" src="images/butter-chicken.jpg" alt="Fine Dining">
                     <div class="gallery-overlay">
                         <h3>Fine Dining</h3>
                     </div>
                 </div>
                 <div class="gallery-item">
-                    <img src="images/paneer-butter-masala.jpg" alt="Chef's Creation">
+                    <img loading="lazy" decoding="async" width="1200" height="900" src="images/paneer-butter-masala.jpg" alt="Chef's Creation">
                     <div class="gallery-overlay">
                         <h3>Chef's Creation</h3>
                     </div>
                 </div>
                 <div class="gallery-item">
-                    <img src="images/chocolate-lava-cake.jpg" alt="Dessert Plating">
+                    <img loading="lazy" decoding="async" width="1200" height="900" src="images/chocolate-lava-cake.jpg" alt="Dessert Plating">
                     <div class="gallery-overlay">
                         <h3>Dessert Artistry</h3>
                     </div>
                 </div>
                 <div class="gallery-item">
-                    <img src="images/mojito.jpg" alt="Restaurant Ambiance">
+                    <img loading="lazy" decoding="async" width="1200" height="900" src="images/mojito.jpg" alt="Restaurant Ambiance">
                     <div class="gallery-overlay">
                         <h3>Ambiance</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Review Submission Section -->
+    <section id="testimonials" class="reviews">
+        <div class="container">
+            <div class="section-header">
+                <h2>Share Your Experience</h2>
+                <p>Tell us how your meal was and help other guests discover our premium dining experience.</p>
+            </div>
+            <div class="reviews-grid">
+                <form id="reviewForm" class="review-form">
+                    <div class="form-group">
+                        <label for="reviewName">Name</label>
+                        <input type="text" id="reviewName" name="reviewName" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reviewEmail">Email</label>
+                        <input type="email" id="reviewEmail" name="reviewEmail" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reviewRating">Rating</label>
+                        <select id="reviewRating" name="reviewRating" required>
+                            <option value="">Select a rating</option>
+                            <option value="5">5 - Excellent</option>
+                            <option value="4">4 - Very Good</option>
+                            <option value="3">3 - Good</option>
+                            <option value="2">2 - Needs Improvement</option>
+                            <option value="1">1 - Not Satisfied</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="reviewMessage">Your Review</label>
+                        <textarea id="reviewMessage" name="reviewMessage" rows="6" placeholder="Share what made your visit special..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit Review</button>
+                    <p class="form-note">Your feedback is important to us. It helps us maintain exceptional service and memorable dining moments.</p>
+                </form>
+                <div class="review-preview">
+                    <div class="review-card" id="reviewPreviewCard">
+                        <div class="review-rating" id="reviewPreviewRating">★★★★★</div>
+                        <p class="review-text" id="reviewPreviewText">After you submit a review, the latest feedback will appear here as a featured guest highlight.</p>
+                        <div class="review-user" id="reviewPreviewUser">
+                            <h3>Your Name</h3>
+                            <span>Guest</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -448,9 +586,9 @@
                     </div>
                     <h3>Hours</h3>
                     <div class="hours">
-                        <p><strong>Mon - Thu:</strong> 11:30 AM - 10:00 PM</p>
-                        <p><strong>Fri - Sat:</strong> 11:30 AM - 11:30 PM</p>
-                        <p><strong>Sunday:</strong> 4:00 PM - 10:00 PM</p>
+                        <p><strong>Mon - Thu:</strong> 10:00 AM - 11:00 PM</p>
+                        <p><strong>Fri - Sat:</strong> 10:00 AM - 11:00 PM</p>
+                        <p><strong>Sunday:</strong> 10:00 AM - 11:00 PM</p>
                     </div>
                 </div>
             </div>
@@ -478,6 +616,12 @@
                     <h4>Contact Info</h4>
                     <p>Phone: <a href="tel:6380114475">6380114475</a></p>
                     <p>Address: 123 Gourmet Street, Food City</p>
+                    <p>Open: Mon - Sat • 10:00 AM - 11:00 PM</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
                 </div>
             </div>
             <div class="footer-bottom">
