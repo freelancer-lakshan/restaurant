@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Delicious Bites - Premium Restaurant Website
 
 A modern, professional, and fully responsive restaurant website built with HTML, CSS, and JavaScript. Perfect for showcasing a premium dining establishment.
@@ -273,3 +274,22 @@ Free to use and modify for your restaurant business.
 **Status**: Production Ready ✓
 
 For the best experience, test on multiple devices before launch!
+=======
+# Restaurant Website
+
+A modern and responsive restaurant website built using HTML, CSS, and JavaScript.
+
+## Features
+- Clean and modern UI
+- Mobile responsive design
+- Menu section with items and prices
+- WhatsApp and Call integration
+
+## Live Demo
+https://yourproject.vercel.app
+
+## Tech Stack
+- HTML
+- CSS
+- JavaScript
+>>>>>>> eb59ed7ccc5e0c880d34bff6f56e773b59afe495
